@@ -84,16 +84,17 @@ X1 = D |>
 
 xT = [integrate.(x,[ρT[1]]) integrate.(x,ρT')]
 save("multibody2-$(fi).pdf", Axis([
-    Plots.Image((x,y)->1/q1(x,y)+sum(1/q(x,y) for q in q2),(-1,1),(-1,1));
+    Plots.Image((x,y)->1/q1(x/20,y/20)+sum(1/q(x/20,y/20) for q in q2),(-20,20),(-20,20));
     Plots.Quiver(
-        D[1:50:end,"x"],    D[1:50:end,"y"],
-        D[1:50:end,"vx"]/3, D[1:50:end,"vy"]/3,
+        20*D[1:50:end,"x"],    20*D[1:50:end,"y"],
+        20*D[1:50:end,"vx"]/3, 20*D[1:50:end,"vy"]/3,
         style="-stealth, no markers, blue"
     );
-    [Plots.Linear(vehicle(x0...,5/20,2/20), style="brown, no markers, solid") for x0 in eachrow(X0[:,["x","y","vx","vy"]]) .|> collect];
-    Plots.Linear(vehicle(xT[1],xT[2],xT[5],xT[6],5/20,2/20), style="red, no markers, solid");
-    [Plots.Linear(vehicle(xt[3],xt[4],xt[7],xt[8],5/20,2/20), style="red, no markers, solid") for xt in eachcol(xT[:,2:end])];
-    [Plots.Linear(vehicle(x1...,5/20,2/20), style="green, no markers, solid") for x1 in eachrow(X1[:,["x","y","vx","vy"]]) .|> collect];
-    [Plots.Linear(m, style="white, no markers, solid") for m in map_ways]
-],xmin=-1,xmax=1,ymin=-1,ymax=1,xlabel="Easting (20\\,m)",ylabel="Northing (20\\,m)",style="colorbar style={title=Density}"))
+    [Plots.Linear(vehicle(20*x0...,5,2), style="brown, no markers, solid, fill=brown, fill opacity=0.5") for x0 in eachrow(X0[1:1,["x","y","vx","vy"]]) .|> collect];
+    [Plots.Linear(vehicle(20*x0...,5,2), style="brown, no markers, solid") for x0 in eachrow(X0[2:end,["x","y","vx","vy"]]) .|> collect];
+    Plots.Linear(vehicle(20*xT[1],20*xT[2],20*xT[5],20*xT[6],5,2), style="red, no markers, solid");
+    [Plots.Linear(vehicle(20*xt[3],20*xt[4],20*xt[7],20*xt[8],5,2), style="red, no markers, solid") for xt in eachcol(xT[:,2:end])];
+    [Plots.Linear(vehicle(20*x1...,5,2), style="green, no markers, solid") for x1 in eachrow(X1[:,["x","y","vx","vy"]]) .|> collect];
+    [Plots.Linear(20*m, style="white, no markers, solid") for m in map_ways]
+],xmin=-20,xmax=20,ymin=-20,ymax=20,xlabel="Easting (m)",ylabel="Northing (m)",style="colorbar style={title=Density}"))
 end
