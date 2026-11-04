@@ -77,17 +77,17 @@ end
 
 xT = integrate.(x,[ρT])
 save("multibody.pdf", Axis([
-    Plots.Image((x,y)->1/q1(x,y)+1/q2(x,y),(-1,1),(-1,1));
+    Plots.Image((x,y)->1/q1(x/20,y/20)+1/q2(x/20,y/20),(-20,20),(-20,20));
     Plots.Quiver(
-        D[1:50:end,"x"],    D[1:50:end,"y"],
-        D[1:50:end,"vx"]/3, D[1:50:end,"vy"]/3,
+        20*D[1:50:end,"x"],    20*D[1:50:end,"y"],
+        20*D[1:50:end,"vx"]/3, 20*D[1:50:end,"vy"]/3,
         style="-stealth, no markers, blue"
     );
-    Plots.Linear(vehicle(x0[1],x0[2],x0[5],x0[6],5/20,2/20), style="brown, no markers, solid");
-    Plots.Linear(vehicle(x0[3],x0[4],x0[7],x0[8],5/20,2/20), style="brown, no markers, solid");
-    Plots.Linear(vehicle(xT[1],xT[2],xT[5],xT[6],5/20,2/20), style="red, no markers, solid");
-    Plots.Linear(vehicle(xT[3],xT[4],xT[7],xT[8],5/20,2/20), style="red, no markers, solid");
-    Plots.Linear(vehicle(x1[1],x1[2],x1[5],x1[6],5/20,2/20), style="green, no markers, solid");
-    Plots.Linear(vehicle(x1[3],x1[4],x1[7],x1[8],5/20,2/20), style="green, no markers, solid");
-    [Plots.Linear(m, style="white, no markers, solid") for m in map_ways]
-],xmin=-1,xmax=1,ymin=-1,ymax=1,xlabel="Easting (20\\,m)",ylabel="Northing (20\\,m)",style="colorbar style={title=Density}"))
+    Plots.Linear(vehicle(20*x0[1],20*x0[2],20*x0[5],20*x0[6],5,2), style="brown, no markers, solid");
+    Plots.Linear(vehicle(20*x0[3],20*x0[4],20*x0[7],20*x0[8],5,2), style="brown, no markers, solid");
+    Plots.Linear(vehicle(20*xT[1],20*xT[2],20*xT[5],20*xT[6],5,2), style="red, no markers, solid");
+    Plots.Linear(vehicle(20*xT[3],20*xT[4],20*xT[7],20*xT[8],5,2), style="red, no markers, solid");
+    Plots.Linear(vehicle(20*x1[1],20*x1[2],20*x1[5],20*x1[6],5,2), style="green, no markers, solid");
+    Plots.Linear(vehicle(20*x1[3],20*x1[4],20*x1[7],20*x1[8],5,2), style="green, no markers, solid");
+    [Plots.Linear(20*m, style="white, no markers, solid") for m in map_ways]
+],xmin=-20,xmax=20,ymin=-20,ymax=20,xlabel="Easting (m)",ylabel="Northing (m)",style="colorbar style={title=Density}"))
