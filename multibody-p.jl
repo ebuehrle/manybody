@@ -53,7 +53,7 @@ f0 = 177
 X0 = filter(e -> e["frame_id"] == f0, D)
 allpairs(d) = [[d[i,"x"],d[i,"y"],d[j,"x"],d[j,"y"],d[i,"vx"],d[i,"vy"],d[j,"vx"],d[j,"vy"]] for i=1:size(d,1)-1 for j=i+1:size(d,1)]
 x0 = allpairs(X0)[8]
-x0 = x0 + [0.0, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+x0 = x0 + [0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ρ0 = DiracMeasure([t;x],[0;x0])
 
 X1 = filter(e -> e["frame_id"] == f0+3*10, D)
