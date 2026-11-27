@@ -84,8 +84,8 @@ save("multibody-p.pdf", Axis([
         20*D[1:50:end,"vx"]/3, 20*D[1:50:end,"vy"]/3,
         style="-stealth, no markers, blue"
     );
-    Plots.Linear(vehicle(20*x0[1],20*x0[2],20*x0[5],20*x0[6],5,2), style="brown, no markers, solid");
-    Plots.Linear(vehicle(20*x0[3],20*x0[4],20*x0[7],20*x0[8],5,2), style="brown, no markers, solid");
+    Plots.Linear(vehicle(20*x0[1],20*x0[2],20*x0[5],20*x0[6],5,2), style="orange, no markers, solid");
+    Plots.Linear(vehicle(20*x0[3],20*x0[4],20*x0[7],20*x0[8],5,2), style="orange, no markers, solid");
     Plots.Linear(vehicle(20*xT[1],20*xT[2],20*xT[5],20*xT[6],5,2), style="red, no markers, solid");
     Plots.Linear(vehicle(20*xT[3],20*xT[4],20*xT[7],20*xT[8],5,2), style="red, no markers, solid");
     Plots.Linear(vehicle(20*x1[1],20*x1[2],20*x1[5],20*x1[6],5,2), style="green, no markers, solid");

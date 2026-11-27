@@ -90,8 +90,8 @@ save("multibody2-$(fi).pdf", Axis([
         20*D[1:50:end,"vx"]/3, 20*D[1:50:end,"vy"]/3,
         style="-stealth, no markers, blue"
     );
-    [Plots.Linear(vehicle(20*x0...,5,2), style="brown, no markers, solid, fill=brown, fill opacity=0.5") for x0 in eachrow(X0[1:1,["x","y","vx","vy"]]) .|> collect];
-    [Plots.Linear(vehicle(20*x0...,5,2), style="brown, no markers, solid") for x0 in eachrow(X0[2:end,["x","y","vx","vy"]]) .|> collect];
+    [Plots.Linear(vehicle(20*x0...,5,2), style="orange, no markers, solid, fill=orange, fill opacity=0.5") for x0 in eachrow(X0[1:1,["x","y","vx","vy"]]) .|> collect];
+    [Plots.Linear(vehicle(20*x0...,5,2), style="orange, no markers, solid") for x0 in eachrow(X0[2:end,["x","y","vx","vy"]]) .|> collect];
     Plots.Linear(vehicle(20*xT[1],20*xT[2],20*xT[5],20*xT[6],5,2), style="red, no markers, solid");
     [Plots.Linear(vehicle(20*xt[3],20*xt[4],20*xt[7],20*xt[8],5,2), style="red, no markers, solid") for xt in eachcol(xT[:,2:end])];
     [Plots.Linear(vehicle(20*x1...,5,2), style="green, no markers, solid") for x1 in eachrow(X1[:,["x","y","vx","vy"]]) .|> collect];
